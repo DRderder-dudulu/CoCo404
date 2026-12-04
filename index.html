@@ -709,6 +709,23 @@
   #page-home .spec-photo img { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .qa-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-top: 8px; }
   .qa-row .qa-txt { font-size: 13.5px; line-height: 1.6; min-width: 0; word-break: break-word; }
+
+  /* ===== 知识库（KB） ===== */
+  .kb-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .kb-tools input[type="text"] { flex: 1; min-width: 200px; }
+  .kb-cats { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kb-cat { font-size: 12px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .kb-cat.on { border-color: var(--accent); color: var(--accent); }
+  .kb-item { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 10px; overflow: hidden; }
+  .kb-head { display: flex; gap: 10px; padding: 12px 14px 4px; cursor: pointer; align-items: baseline; flex-wrap: wrap; }
+  .kb-no { font-family: Consolas, monospace; color: var(--accent); font-size: 12px; flex-shrink: 0; }
+  .kb-name { font-weight: 600; font-size: 15px; }
+  .kb-catbadge { font-size: 11px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .kb-meta { font-size: 12px; color: var(--muted); padding: 0 14px; }
+  .kb-abs { color: var(--muted); font-size: 13px; padding: 6px 14px 12px; line-height: 1.6; }
+  .kb-body { display: none; margin: 0 14px 14px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .kb-item.open .kb-body { display: block; }
+  .kb-item.open .kb-abs { display: none; }
 /* ===== 登记卡补齐：联系地址卡占满第二行剩余格（用户指出的空白区） ===== */
   #infoGrid .info-card:last-child { grid-column: span 2; }
 /* ===== 主页副页摘要板块（SEC.03-06 · 数字分身下方） ===== */
@@ -745,7 +762,7 @@
   #fxLayer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 /* ===== 左侧页边粒子调节球（360 加速球式吸附，悬停展开） ===== */
   #fxDock { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; align-items: center; gap: 10px; }
-  .fxd-ball { width: 56px; height: 56px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: grab; transform: none; opacity: .8; position: relative; z-index: 2; transition: transform .28s ease, opacity .28s; box-shadow: 4px 6px 18px rgba(0,0,0,.25); }
+  .fxd-ball { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, rgba(139,123,255,.22), rgba(90,208,255,.14)), var(--card); border: 1px solid rgba(139,123,255,.45); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: grab; transform: none; opacity: 1; position: relative; z-index: 2; transition: transform .28s ease, opacity .28s; box-shadow: 4px 6px 18px rgba(0,0,0,.25); }
   .fxd-panel { width: 236px; max-height: min(200px, 40vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; opacity: 0; transform: translateX(-18px); pointer-events: none; transition: .28s ease; box-shadow: 0 14px 34px rgba(0,0,0,.32); }
   .fxd-panel::-webkit-scrollbar { width: 6px; }
   .fxd-panel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
@@ -839,8 +856,8 @@
   #fxDock.halo .fxd-ball::after { opacity: .95; }
   #fxDock.halo .fxd-ball { animation: fxdHalo 2.8s ease-in-out infinite; }
   @keyframes fxdHalo {
-    0%, 100% { box-shadow: 0 0 10px 2px rgba(139,123,255,.45), 0 0 26px 6px rgba(90,208,255,.18), 4px 6px 18px rgba(0,0,0,.25); }
-    50%      { box-shadow: 0 0 18px 4px rgba(139,123,255,.70), 0 0 42px 11px rgba(90,208,255,.30), 4px 6px 18px rgba(0,0,0,.25); }
+    0%, 100% { box-shadow: 0 0 14px 3px rgba(139,123,255,.60), 0 0 36px 9px rgba(90,208,255,.26), 4px 6px 18px rgba(0,0,0,.28); }
+    50%      { box-shadow: 0 0 26px 6px rgba(139,123,255,.88), 0 0 58px 16px rgba(90,208,255,.42), 4px 6px 18px rgba(0,0,0,.28); }
   }
   body.light .fxd-ball::after {
     background: conic-gradient(from var(--mb-angle),
@@ -850,8 +867,8 @@
   }
   body.light #fxDock.halo .fxd-ball { animation: fxdHaloL 2.8s ease-in-out infinite; }
   @keyframes fxdHaloL {
-    0%, 100% { box-shadow: 0 0 8px 1px rgba(90,75,214,.28), 0 0 20px 5px rgba(90,75,214,.10), 3px 5px 14px rgba(30,40,60,.14); }
-    50%      { box-shadow: 0 0 15px 3px rgba(90,75,214,.45), 0 0 34px 9px rgba(90,75,214,.18), 3px 5px 14px rgba(30,40,60,.14); }
+    0%, 100% { box-shadow: 0 0 11px 2px rgba(90,75,214,.38), 0 0 28px 7px rgba(90,75,214,.15), 3px 5px 14px rgba(30,40,60,.16); }
+    50%      { box-shadow: 0 0 20px 4px rgba(90,75,214,.58), 0 0 46px 12px rgba(90,75,214,.26), 3px 5px 14px rgba(30,40,60,.16); }
   }
 /* ===== 手机端适配补充 ===== */
   @media (max-width: 560px) {
@@ -1019,6 +1036,7 @@
       <a data-nav="works" href="#works" data-i18n="navWorks">我的成果</a>
       <a data-nav="moments" href="#moments" data-i18n="navMoments">动态</a>
       <a data-nav="repo" href="#repo" data-i18n="navRepo">我的仓库</a>
+      <a data-nav="kb" href="#kb" data-i18n="navKb">知识库</a>
     </div>
     <div class="nav-search">
       <input type="text" id="searchInp" data-i18n-ph="searchPh" placeholder="搜索模块…" autocomplete="off">
@@ -1198,6 +1216,7 @@
         <a class="toc-item" data-page="works"><span class="toc-no">004</span><span class="toc-cn" data-i18n="navWorks">我的成果</span><span class="toc-en">WORKS</span></a>
         <a class="toc-item" data-page="moments"><span class="toc-no">005</span><span class="toc-cn" data-i18n="navMoments">动态</span><span class="toc-en">MOMENTS</span></a>
         <a class="toc-item" data-page="repo"><span class="toc-no">006</span><span class="toc-cn" data-i18n="navRepo">我的仓库</span><span class="toc-en">REPO</span></a>
+        <a class="toc-item" data-page="kb"><span class="toc-no">007</span><span class="toc-cn" data-i18n="navKb">知识库</span><span class="toc-en">KNOWLEDGE</span></a>
       </div>
     </section>
 
@@ -1268,8 +1287,15 @@
         </div>
       </div>
       <p class="note" style="margin-top:12px" data-i18n="dvNote">提示：这是第一版原型，目前的"数字分身"只会回答几类常见问题。更多能力稍后再加。</p>
+      <p class="note" id="dvAiNote" style="margin-top:6px;display:none" data-i18n="dvAiNote">🤖 大模型增强已开启：部分回答由 AI 生成（问题会发送至第三方模型服务），仅供参考。</p>
       <div class="admin-panel" id="qaAdminPanel">
         <div class="admin-tag" data-i18n="adminQa">管理员 · 分身快捷问答</div>
+        <div style="margin-top:10px">
+          <label style="font-size:12.5px;color:var(--muted);cursor:pointer">
+            <input type="checkbox" id="dvLlmSwitch" style="vertical-align:-2px">
+            <span data-i18n="dvLlmSwitch">启用大模型增强回答（DeepSeek · 经 dv-chat 函数代理）</span>
+          </label>
+        </div>
         <div class="formgrid" style="margin-top:12px">
           <input type="text" id="qaQ" data-i18n-ph="qaQPh" placeholder="问题，如：你喜欢什么颜色？">
           <textarea id="qaA" rows="2" data-i18n-ph="qaAPh" placeholder="对应的答案，如：蓝色，尤其是深海蓝。"></textarea>
@@ -1505,6 +1531,36 @@
     </div>
   </section>
 
+  <!-- ========== 知识库 ========== -->
+  <section class="page" id="page-kb">
+    <div class="section">
+      <h2><span class="dot"></span><span data-i18n="kbTitle">📚 知识库</span></h2>
+      <p class="note" data-i18n="kbSub">知识档案架：学习笔记、方向科普、踩坑心得。数字分身也会从这里找答案。</p>
+      <div class="kb-tools">
+        <input type="text" id="kbSearch" data-i18n-ph="kbSearchPh" placeholder="搜索知识库…（标题 / 标签 / 正文）" autocomplete="off">
+        <div class="kb-cats" id="kbCats"></div>
+      </div>
+      <div id="kbList"></div>
+      <div class="admin-panel" id="kbPanel">
+        <div class="admin-tag" data-i18n="kbAdmin">管理员 · 知识条目</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+          <input type="text" id="kbInTitle" data-i18n-ph="kbTitlePh" placeholder="条目标题，如：脑机接口入门笔记">
+          <input type="text" id="kbInCat" data-i18n-ph="kbCatPh" placeholder="分类（可选），如：方向科普 / 课程笔记">
+          <input type="text" id="kbInTags" data-i18n-ph="kbTagsPh" placeholder="标签（可选，逗号分隔），如：BCI, 入门">
+          <select id="kbInKind" style="background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:inherit">
+            <option value="note" data-i18n="kbKindNote">科普 / 笔记</option>
+            <option value="fact" data-i18n="kbKindFact">个人事实</option>
+            <option value="opinion" data-i18n="kbKindOp">观点态度</option>
+            <option value="boundary" data-i18n="kbKindBnd">边界（拒绝回答的话题）</option>
+          </select>
+          <textarea id="kbInBody" rows="5" data-i18n-ph="kbBodyPh" placeholder="正文…"></textarea>
+          <div><button class="btn sm" id="kbAdd" data-i18n="kbAdd">添加条目</button></div>
+        </div>
+        <div id="kbAdminList"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== 站点技术展示页（从「我的成果」拉出的三项，各自独立成页） ========== -->
   <section class="page" id="page-dock">
     <div class="section">
@@ -1595,7 +1651,7 @@
 */
 var LS_KEY = "lujiaxi_site_v1";
 var LS_BACKUP = "lujiaxi_site_v1_backup";   // 自动备份：主存档被清/损坏时可回滚
-var SITE_BUILD = "20260927-1753";   /* 版本戳：每次补丁/推送必更新（YYYYMMDD-HHMM），线上自检靠它发现新版 */
+var SITE_BUILD = "20261203-2335";   /* 版本戳：每次补丁/推送必更新（YYYYMMDD-HHMM），线上自检靠它发现新版 */
 var LS_ADMIN = "lujiaxi_admin_pass";
 /* ===== 版本自检（仅正式版）：发现新构建浮条提示一键更新，防手机缓存卡旧版 ===== */
 (function () {
@@ -1668,7 +1724,8 @@ function defaultStore() {
     qa: [],
     fx: { prob: 0.35, density: 1, glow: 1, enabled: true },
     texts: {},         /* 默认文本自定义覆盖 {i18n键:[中,英]}，只存改过的键 */
-    trash: []          /* 回收站：成果/链接/动态删除后可复原（最多 5 条，FIFO） */
+    trash: [],         /* 回收站：成果/链接/动态/知识条目删除后可复原（最多 5 条，FIFO） */
+    kb: []             /* 知识库条目 [{id,title,cat,tags[],body,ts}]，数字分身联动检索 */
   };
 }
 
@@ -1706,7 +1763,7 @@ function mergeStore(base, d) {
   ['casual','formal'].forEach(function(k){ if (d.contacts && Array.isArray(d.contacts[k])) out.contacts[k] = d.contacts[k]; });
   ['visitors','publicAnon'].forEach(function(k){ if (d.chat && Array.isArray(d.chat[k])) out.chat[k] = d.chat[k]; });
   ['tt','results'].forEach(function(k){ if (d.works && Array.isArray(d.works[k])) out.works[k] = d.works[k]; });
-  ['moments','feedback','links','qa'].forEach(function(k){ if (Array.isArray(d[k])) out[k] = d[k]; });
+  ['moments','feedback','links','qa','kb'].forEach(function(k){ if (Array.isArray(d[k])) out[k] = d[k]; });
   if (d.texts && typeof d.texts === "object" && !Array.isArray(d.texts)) out.texts = d.texts;
   if (Array.isArray(d.trash)) out.trash = d.trash;
   /* defaultStore 之外的字段（一次性种子标记等）原样保留，避免每次刷新被重置 */
@@ -1820,7 +1877,7 @@ function visitorId(){
 var pgAnimT1 = null, pgAnimT2 = null;
 function route() {
   var h = (location.hash || "#home").replace("#","");
-  var pages = { home:1, contact:1, works:1, moments:1, repo:1, dock:1, api:1, i18n:1 };
+  var pages = { home:1, contact:1, works:1, moments:1, repo:1, dock:1, api:1, i18n:1, kb:1 };
   var next = pages[h] ? h : "home";
   document.querySelectorAll(".nav-links a").forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav")===next); });
   if (next === curPage) {
@@ -1879,6 +1936,7 @@ function render() {
   renderAdminUI();
   renderTextsPanel();
   renderTrashPanel();
+  renderKb();
 }
 
 /* ---- 意见箱 · Supabase 后端（可选，未配置时自动降级本地） ----
@@ -2358,13 +2416,13 @@ function modalGo() {
 }
 function enterAdmin(){
   am = true; sessionStorage.setItem(LS_SESSION,"1");
-  closeModal(); renderAdminUI(); renderChat(); renderThreads(); renderWorks(); renderMoments(); renderLinks(); chatAdminPull(); fbPull();
+  closeModal(); renderAdminUI(); renderChat(); renderThreads(); renderWorks(); renderMoments(); renderLinks(); renderKb(); chatAdminPull(); fbPull();
   toast(T("管理模式已开启","Admin mode on"));
 }
 function exitAdmin(){
   am = false; sessionStorage.removeItem(LS_SESSION);
   __chatAll = null;
-  renderAdminUI(); renderChat(); renderWorks(); renderMoments(); renderLinks();
+  renderAdminUI(); renderChat(); renderWorks(); renderMoments(); renderLinks(); renderKb();
   toast(T("已退出管理模式","Admin mode off"));
 }
 
@@ -2812,10 +2870,9 @@ function dvBotSay(text) {
     dvlog.scrollTop = dvlog.scrollHeight;
   }, 500);
 }
-function dvAsk(q) {
+/* 硬编码 KNOWLEDGE 关键词匹配（抽出供分层链路复用） */
+function dvKnow(q) {
   var low = q.toLowerCase();
-  var custom = qaFind(q);
-  if (custom) return custom;
   for (var i = 0; i < KNOWLEDGE.length; i++) {
     var item = KNOWLEDGE[i];
     for (var j = 0; j < item.keys.length; j++) {
@@ -2824,15 +2881,87 @@ function dvAsk(q) {
       }
     }
   }
+  return "";
+}
+function dvFallback() {
   var fb = LANG === "en" ? FALLBACK_EN : FALLBACK;
   return fb[Math.floor(Math.random() * fb.length)];
+}
+/* 本地完整应答链（LLM 不可用 / 失败时的同步回退） */
+function dvAsk(q) {
+  return qaFind(q) || kbFind(q) || dvKnow(q) || dvFallback();
+}
+
+/* ---- 大模型增强（DeepSeek，经 dv-chat Edge Function 代理） ---- */
+/* 知识库 Top-K 检索（供 RAG 上下文；独立于 kbFind 的单条回答逻辑） */
+function kbTopK(q, k) {
+  var src = kbAll();
+  if (!src.length) return [];
+  var tokens = kbTokens(q);
+  return src.map(function (it) { return { it: it, sc: kbScore(it, tokens) }; })
+    .filter(function (x) { return x.sc >= 3; })
+    .sort(function (a, b) { return b.sc - a.sc; })
+    .slice(0, k)
+    .map(function (x) { return { title: x.it.title, body: (x.it.body || "").slice(0, 300) }; });
+}
+/* LLM 开关：默认开；管理模式可关（coco_dv_llm=0）；无后端配置时自动不可用 */
+function dvLlmOn() {
+  if (localStorage.getItem("coco_dv_llm") === "0") return false;
+  return !!(SB_URL && SB_URL.charAt(0) !== "_" && SB_ANON && SB_ANON.charAt(0) !== "_");
+}
+function dvLlmAsk(q) {
+  var ctx = kbTopK(q, 3);
+  var ctrl = new AbortController();
+  var to = setTimeout(function () { ctrl.abort(); }, 11000);
+  return fetch(SB_URL + "/functions/v1/dv-chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SB_ANON,
+      "Authorization": "Bearer " + SB_ANON,
+      "x-vid": visitorId()
+    },
+    body: JSON.stringify({ q: q, ctx: ctx, lang: LANG }),
+    signal: ctrl.signal
+  }).then(function (r) {
+    clearTimeout(to);
+    return r.ok ? r.json() : null;
+  }).then(function (d) {
+    return (d && d.ok && d.answer) ? String(d.answer).slice(0, 400) : "";
+  });
+}
+/* 异步应答：typing 占位 → Promise 落定或 12s 超时 → 替换内容（失败走 fallbackFn 本地链） */
+function dvBotSayAsync(promiseFn, fallbackFn) {
+  var d = dvAddMsg("...", "typing");
+  var done = false;
+  function finish(text) {
+    if (done) return;
+    done = true;
+    d.className = "msg bot";
+    d.textContent = text;
+    dvlog.scrollTop = dvlog.scrollHeight;
+  }
+  setTimeout(function () { finish(fallbackFn()); }, 12000);
+  promiseFn().then(function (ans) { finish(ans || fallbackFn()); })
+    .catch(function () { finish(fallbackFn()); });
 }
 function dvSubmit(text) {
   text = (text || "").trim();
   if (!text) return;
   dvAddMsg(text, "me");
   dvinp.value = "";
-  dvBotSay(dvAsk(text));
+  /* 第一层：预设问答 + 硬编码关键词（即时精确，不耗 LLM） */
+  var preset = qaFind(text);
+  if (preset) { dvBotSay(preset); return; }
+  var know = dvKnow(text);
+  if (know) { dvBotSay(know); return; }
+  /* 第二层：LLM 增强（默认开）→ 失败/超时静默回退本地链 */
+  if (dvLlmOn()) {
+    dvBotSayAsync(function () { return dvLlmAsk(text); },
+                  function () { return kbFind(text) || dvFallback(); });
+    return;
+  }
+  dvBotSay(kbFind(text) || dvFallback());
 }
 
 dvsend.addEventListener("click", function () { dvSubmit(dvinp.value); });
@@ -2853,6 +2982,22 @@ function T(zh, en){ return LANG === "en" ? en : zh; }
 
 var STR = {
   brand: ["CoCo", "CoCo"],
+  dvAiNote: ["🤖 大模型增强已开启：部分回答由 AI 生成（问题会发送至第三方模型服务），仅供参考。", "🤖 LLM-enhanced mode: some answers are AI-generated (questions are sent to a third-party model service), for reference only."],
+  dvLlmSwitch: ["启用大模型增强回答（DeepSeek · 经 dv-chat 函数代理）", "Enable LLM-enhanced answers (DeepSeek, via dv-chat function)"],
+  kbKindNote: ["科普 / 笔记", "Note / Explainer"],
+  kbKindFact: ["个人事实", "Personal fact"],
+  kbKindOp: ["观点态度", "Opinion"],
+  kbKindBnd: ["边界（拒绝回答的话题）", "Boundary (declined topics)"],
+  navKb: ["知识库", "Knowledge"],
+  kbTitle: ["📚 知识库", "📚 Knowledge Base"],
+  kbSub: ["知识档案架：学习笔记、方向科普、踩坑心得。数字分身也会从这里找答案。", "Knowledge shelf: notes, explainers, and hard-won lessons. The avatar also looks here for answers."],
+  kbSearchPh: ["搜索知识库…（标题 / 标签 / 正文）", "Search knowledge base… (title / tags / body)"],
+  kbAdmin: ["管理员 · 知识条目", "Admin · Knowledge Entries"],
+  kbTitlePh: ["条目标题，如：脑机接口入门笔记", "Entry title, e.g. Intro notes on BCI"],
+  kbCatPh: ["分类（可选），如：方向科普 / 课程笔记", "Category (optional), e.g. Explainer / Course notes"],
+  kbTagsPh: ["标签（可选，逗号分隔），如：BCI, 入门", "Tags (optional, comma-separated), e.g. BCI, intro"],
+  kbBodyPh: ["正文…", "Body…"],
+  kbAdd: ["添加条目", "Add Entry"],
   navHome: ["主页", "Home"],
   navContact: ["联系我", "Contact"],
   navWorks: ["我的成果", "Works"],
@@ -3167,8 +3312,12 @@ function trashRestore(tid) {
   else if (t.kind === "work_tt") store.works.tt.push(t.item);
   else if (t.kind === "link") store.links.push(t.item);
   else if (t.kind === "moment") store.moments.push(t.item);
+  else if (t.kind === "kb") {
+    store.kb.push(t.item);
+    if (sbReady()) adminInvoke({ action: "kb_upsert", item: t.item }, function () { kbCloudPull(); }, true, null, function () {});
+  }
   arr.splice(idx, 1);
-  saveStore(); renderWorks(); renderLinks(); renderMoments(); renderTrashPanel(); renderHomePreviews();
+  saveStore(); renderWorks(); renderLinks(); renderMoments(); renderKb(); renderTrashPanel(); renderHomePreviews();
   toast(T("已复原", "Restored"));
 }
 function renderTrashPanel() {
@@ -3176,9 +3325,9 @@ function renderTrashPanel() {
   if (!box) return;
   var arr = store.trash || [];
   if (!arr.length) { box.innerHTML = '<p class="muted">' + T("回收站是空的。", "Trash is empty.") + '</p>'; return; }
-  var KN = { work: T("成果", "Work"), work_tt: T("小东西", "Trifle"), link: T("链接", "Link"), moment: T("动态", "Moment") };
+  var KN = { work: T("成果", "Work"), work_tt: T("小东西", "Trifle"), link: T("链接", "Link"), moment: T("动态", "Moment"), kb: T("知识", "KB") };
   box.innerHTML = arr.slice().reverse().map(function (x) {
-    var name = x.kind === "moment" ? (x.item.text || "").slice(0, 40) : (x.item.name || x.item.note || x.item.url || "");
+    var name = x.kind === "moment" ? (x.item.text || "").slice(0, 40) : (x.item.name || x.item.note || x.item.url || x.item.title || "");
     return '<div class="pv-row"><span class="pv-k">[' + KN[x.kind] + '] ' + esc(name) + '</span>' +
       '<span style="display:flex;gap:6px;flex-shrink:0">' +
       '<button class="btn sm" data-tres="' + x.id + '">' + T("复原", "Restore") + '</button>' +
@@ -3654,7 +3803,8 @@ function doSearch(q){
     { page:"contact", tag:T("页面","Page"), title:T("联系我","Contact"), sub:T("线上联系 · 聊聊天 · 公开气泡","Contacts · Chat · Bubbles"), hay:"联系我 contact 联系 线上 聊天 聊一聊 气泡 邮箱 email chat bubble message" },
     { page:"works", tag:T("页面","Page"), title:T("我的成果","Works"), sub:T("古怪的小东西 · 成果","Odd things · Results"), hay:"我的成果 works 成果 古怪 文件 上传 音频 视频 file upload audio video results" },
     { page:"moments", tag:T("页面","Page"), title:T("动态","Moments"), sub:T("记录碎片","Fragments of life"), hay:"动态 moments 朋友圈 记录 post timeline" },
-    { page:"repo", tag:T("页面","Page"), title:T("我的仓库","Repo"), sub:T("网址 · 下载链接","Links · Downloads"), hay:"我的仓库 repo 仓库 网址 链接 下载 收藏 links download url bookmark" }
+    { page:"repo", tag:T("页面","Page"), title:T("我的仓库","Repo"), sub:T("网址 · 下载链接","Links · Downloads"), hay:"我的仓库 repo 仓库 网址 链接 下载 收藏 links download url bookmark" },
+    { page:"kb", tag:T("页面","Page"), title:T("知识库","Knowledge"), sub:T("学习笔记 · 科普 · 心得","Notes · Explainers · Lessons"), hay:"知识库 knowledge kb 笔记 科普 心得 学习 档案 notes explainer lesson" }
   ];
   store.profile.info.forEach(function(it){
     idx.push({ page:"home", tag:T("资料","Info"), title:it.k, sub:it.v,
@@ -4012,7 +4162,21 @@ function renderQaList(){
       '<button class="btn sm ghost" data-delqa="' + i + '" style="color:var(--danger);flex-shrink:0">' + T("删除", "Delete") + '</button></div>';
   }).join("");
 }
-$("qaAdd").addEventListener("click", function(){
+/* LLM 开关状态恢复与切换（dvAiNote 披露小字联动显隐） */
+function dvLlmUi() {
+  var sw = $("dvLlmSwitch");
+  if (sw) sw.checked = dvLlmOn();
+  var note = $("dvAiNote");
+  if (note) note.style.display = dvLlmOn() ? "" : "none";
+}
+var __dvLlmSw = $("dvLlmSwitch");
+if (__dvLlmSw) __dvLlmSw.addEventListener("change", function () {
+  localStorage.setItem("coco_dv_llm", this.checked ? "1" : "0");
+  dvLlmUi();
+  toast(this.checked ? T("大模型增强已开启", "LLM enhancement on") : T("大模型增强已关闭，回到规则应答", "LLM off - rule-based replies only"));
+});
+
+$("qaAdd").addEventListener("click", function () {
   if (!am) { toast(T("请先进入管理模式", "Enter admin mode first")); return; }
   var q = $("qaQ").value.trim(), a = $("qaA").value.trim();
   if (!q || !a) { toast(T("问题和答案都要填写", "Both question and answer are required")); return; }
@@ -4029,11 +4193,309 @@ $("qaList").addEventListener("click", function(e){
   toast(T("已删除问答", "Q&A deleted"));
 });
 
+/* ================= 知识库（KB）· 与数字分身联动 ================= */
+var kbCat = "";   /* 当前筛选分类，空字符串 = 全部 */
+
+/* ---- kb 云端镜像（2026-11-05 kb 上云）---- */
+var __kbCloud = null;   /* 云端 kb_items 镜像；null = 离线/未拉取（回退本地 store.kb） */
+function kbAll() { return __kbCloud || (store.kb || []); }
+function kbCloudPull(done) {
+  if (!sbReady()) { if (done) done(false); return; }
+  __sb.from("kb_items").select("id,title,cat,tags,kind,body,ts").order("ts", { ascending: true })
+    .then(function (r) {
+      if (!r.error && Array.isArray(r.data)) { __kbCloud = r.data; renderKb(); }
+      if (done) done(!r.error);
+    });
+}
+function removeKbLocal(id) {
+  for (var i = store.kb.length - 1; i >= 0; i--) if (store.kb[i].id === id) store.kb.splice(i, 1);
+}
+
+/* 首批知识库种子（2026-11-05 用户首版四线 24 条）：标记键防复活——用户删掉某条后刷新不会复活 */
+function kbSeedV1() {
+  try { if (localStorage.getItem("lujiaxi_kb_seeded_v1")) return; } catch (e) { return; }
+  if (!Array.isArray(store.kb)) store.kb = [];
+  var items = [
+    { id: "kb-fact-01", title: "我来自哪里", cat: "关于我", tags: ["家乡","河南","hometown","henan"], body: "我本人来自河南，一个宜居的小城市。", ts: 1762281660000 },
+    { id: "kb-fact-02", title: "我现在住在哪里", cat: "关于我", tags: ["现住地","广东","住哪","guangdong"], body: "现在我在广东，一个北回归线的大城市。具体地址就不展开啦。", ts: 1762281720000 },
+    { id: "kb-fact-03", title: "我在读什么专业", cat: "关于我", tags: ["专业","智能医学工程","大学","major"], body: "我现在正在上大学，就读的专业是智能医学工程。", ts: 1762281780000 },
+    { id: "kb-fact-04", title: "关于我的大学", cat: "关于我", tags: ["大学","学校","university"], body: "大学名称保密，但是学校本部在北方的海边。", ts: 1762281840000 },
+    { id: "kb-fact-05", title: "我的生日", cat: "关于我", tags: ["生日","什么时候生日","birthday"], body: "我过的是农历生日，8 月 19。", ts: 1762281900000 },
+    { id: "kb-note-01", title: "什么是脑机接口", cat: "方向科普", tags: ["BCI","脑机接口","brain computer interface"], body: "把大脑信号转成指令，让人用想法控制电脑或设备。", ts: 1762281960000 },
+    { id: "kb-note-02", title: "什么是智能医学工程", cat: "方向科普", tags: ["智能医学工程","专业介绍"], body: "用人工智能和工程技术，帮助医生诊断、治疗和照护患者。", ts: 1762282020000 },
+    { id: "kb-note-03", title: "这个网站是怎么构建的", cat: "站点手记", tags: ["网站","怎么做的","构建","build"], body: "纯手写单文件网页，云端后端，与 AI 结对逐版打磨而成。", ts: 1762282080000 },
+    { id: "kb-note-04", title: "Vibe Coding 是什么流程", cat: "站点手记", tags: ["vibe coding","流程","开发"], body: "先说清需求，让 AI 写代码，再运行检查并反复修改。", ts: 1762282140000 },
+    { id: "kb-note-05", title: "我的专业学什么", cat: "方向科普", tags: ["课程","学什么","脑科学"], body: "脑机接口方向要学脑科学、编程、电子电路，以及脑信号处理。", ts: 1762282200000 },
+    { id: "kb-op-01", title: "我喜欢哪些漫画", cat: "我的看法", tags: ["漫画","追番","comic"], body: "喜欢的漫画：《图书馆的大魔法师》《cosmos》《bugego》等。", ts: 1762282260000 },
+    { id: "kb-op-02", title: "我的性格", cat: "我的看法", tags: ["性格","内向","外向"], body: "在外向和内向之间徘徊：喜欢热闹的场面，但独处更能让我恢复精力。", ts: 1762282320000 },
+    { id: "kb-op-03", title: "我想念老家", cat: "我的看法", tags: ["家乡","想念","美食"], body: "怀念老家的气候环境，想念家乡的美食和风土人情，还有一批志同道合的朋友。", ts: 1762282380000 },
+    { id: "kb-op-04", title: "我适应南方吗", cat: "我的看法", tags: ["南方","气候","炎热"], body: "正在努力适应南方的气候，整年的炎热让我新奇，也有点热过头。", ts: 1762282440000 },
+    { id: "kb-op-05", title: "我喜欢的足球队", cat: "我的看法", tags: ["足球","巴萨","切尔西","曼城","football"], body: "巴萨是主队，喜欢控球的打法；也爱看切尔西和曼城——切尔西喜欢前锋攻势的速度和冲击，曼城喜欢看球星。", ts: 1762282500000 },
+    { id: "kb-op-06", title: "我宅吗", cat: "我的看法", tags: ["宅","宅吗","居家","运动"], body: "虽然有喜欢的运动，但个人还是喜欢宅在家里，令人安心。", ts: 1762282560000 },
+    { id: "kb-op-07", title: "我怎么评价我的大学", cat: "我的看法", tags: ["大学","评价","自由","充实"], body: "喜欢我的大学，大学生活让我感到自由，可以自己安排、接触更多方面；虽然有时有点忙，但是充实。", ts: 1762282620000 },
+    { id: "kb-op-08", title: "我喜欢什么样的朋友", cat: "我的看法", tags: ["朋友","相处","电波"], body: "喜欢和朋友相处，更喜欢和对上电波的人一起疯。", ts: 1762282680000 },
+    { id: "kb-op-09", title: "我怎么看 AI", cat: "我的看法", tags: ["AI","人工智能","学习"], body: "正在被 AI 的强大能力一次次震撼，AI 已经进入我的生活；但不想让思维被 AI 主宰，也有点担心 AI 对学习产生负面影响。", ts: 1762282740000 },
+    { id: "kb-op-10", title: "莫名有好感的城市", cat: "我的看法", tags: ["城市","喜欢城市","什么城市","南京","天津"], body: "莫名有好感的城市：南京和天津。", ts: 1762282800000 },
+    { id: "kb-bnd-01", title: "关于我的家人", cat: "不便展开", tags: ["家人","父母","家里","家庭","隐私"], body: "我爱我的父母和家人，涉及家人隐私不便透露。", ts: 1762282860000 },
+    { id: "kb-bnd-02", title: "我的真名", cat: "不便展开", tags: ["名字","真名","叫什么","你叫什么","叫什么名字"], body: "真名不太想透露，就叫我 CoCo 吧。", ts: 1762282920000 },
+    { id: "kb-bnd-03", title: "我的具体地址", cat: "不便展开", tags: ["地址","住哪","在哪"], body: "具体地址不方便回答，只说到现住地（广东）这个粒度哦。", ts: 1762282980000 },
+    { id: "kb-bnd-04", title: "关于证件的问题", cat: "不便展开", tags: ["证件","身份证"], body: "问点别的？我有港澳通行证~", ts: 1762283040000 }
+  ];
+  var n = 0;
+  items.forEach(function (it) {
+    if (!store.kb.some(function (x) { return x.id === it.id; })) { store.kb.push(it); n++; }
+  });
+  try { localStorage.setItem("lujiaxi_kb_seeded_v1", "1"); } catch (e) {}
+  if (n) { saveStore(); console.log("kbSeedV1: +" + n + " 条"); }
+}
+
+/* 第二批本地兜底种子（2026-11-05 P1 新增 9 条；云端已有同 id 数据，此处仅为离线兜底） */
+function kbSeedV2() {
+  try { if (localStorage.getItem("lujiaxi_kb_seeded_v2")) return; } catch (e) { return; }
+  if (!Array.isArray(store.kb)) store.kb = [];
+  var items = [
+    { id: "kb-fact-06", title: "我读大几", cat: "关于我", kind: "fact", tags: ["大一","年级","大几","freshman"], body: "我现在读大一，刚刚适应大学生活。", ts: 1762283100000 },
+    { id: "kb-fact-07", title: "我会什么技能", cat: "关于我", kind: "fact", tags: ["技能","python","机器学习","会什么","打扫卫生"], body: "大致会一些基础的 Python 编程，大概知道一些机器学习的知识；比较会打扫卫生（宿舍卫生担当）。", ts: 1762283160000 },
+    { id: "kb-fact-08", title: "我的爱好清单", cat: "关于我", kind: "fact", tags: ["爱好","喜欢什么","足球","乒乓球","音乐","漫画"], body: "爱好：足球、乒乓球、音乐、漫画。", ts: 1762283220000 },
+    { id: "kb-fact-09", title: "我的日常作息", "cat": "关于我", kind: "fact", tags: ["作息","熬夜","夜猫子","几点睡"], body: "有些夜猫子，但熬夜后一定不会睡过中午 12 点。", ts: 1762283280000 },
+    { id: "kb-bnd-05", title: "我有对象吗", cat: "不便展开", kind: "boundary", tags: ["对象","女朋友","男朋友","单身","恋爱"], body: "肯定是没有，我是单身狗~", ts: 1762283340000 },
+    { id: "kb-bnd-06", title: "聊聊我的成绩排名", cat: "不便展开", kind: "boundary", tags: ["成绩","排名","gpa","绩点","考了多少"], body: "不聊伤心事~", ts: 1762283400000 },
+    { id: "kb-note-06", title: "脑机接口有哪些应用", cat: "方向科普", kind: "note", tags: ["脑机接口","应用","BCI","有什么用"], body: "医疗康复（帮助瘫痪患者用意念控制机械臂、打字）、癫痫监测、睡眠研究，未来还有 AR/VR 交互。", ts: 1762283460000 },
+    { id: "kb-note-07", title: "脑电信号 EEG 是什么", cat: "方向科普", kind: "note", tags: ["EEG","脑电","脑电波","信号"], body: "头皮采集的脑电波，是非侵入式脑机接口的主要信号源；优点是安全便宜，难点是噪声大、信号弱。", ts: 1762283520000 },
+    { id: "kb-note-08", title: "AI 在医学里能做什么", cat: "方向科普", kind: "note", tags: ["AI","医疗","人工智能","医学"], body: "影像辅助诊断、病历结构化、药物筛选、智能导诊——这些正是智能医学工程在学的方向。", ts: 1762283580000 }
+  ];
+  var n = 0;
+  items.forEach(function (it) {
+    if (!store.kb.some(function (x) { return x.id === it.id; })) { store.kb.push(it); n++; }
+  });
+  try { localStorage.setItem("lujiaxi_kb_seeded_v2", "1"); } catch (e) {}
+  if (n) { saveStore(); console.log("kbSeedV2: +" + n + " 条"); }
+}
+/* 旧种子条目补 kind（kbSeedV1 时代无 kind 字段；按 id 前缀迁移） */
+function kbKindMigrate() {
+  var map = { "kb-fact": "fact", "kb-note": "note", "kb-op": "opinion", "kb-bnd": "boundary" };
+  var changed = false;
+  (store.kb || []).forEach(function (it) {
+    if (it.kind) return;
+    for (var p in map) if (it.id && it.id.indexOf(p) === 0) { it.kind = map[p]; changed = true; break; }
+    if (!it.kind) { it.kind = "note"; changed = true; }
+  });
+  if (changed) saveStore();
+}
+
+/* 同义词词库：query（小写原文）包含 key 时，把等价词整词注入 tokens（跨语言/缩写对齐） */
+var KB_SYN = {
+  "bci": ["脑机接口", "脑机"],
+  "脑机接口": ["bci", "脑机"],
+  "脑机": ["bci", "脑机接口"],
+  "ai": ["人工智能"],
+  "人工智能": ["ai"],
+  "eeg": ["脑电", "脑电波"],
+  "脑电": ["eeg", "脑电波"],
+  "机器学习": ["ml", "machine learning"],
+  "vibe coding": ["ai 编程", "结对编程"],
+  "巴萨": ["巴塞罗那", "barcelona"],
+  "barcelona": ["巴萨"],
+  "曼城": ["manchester city", "蓝月亮"],
+  "切尔西": ["chelsea", "蓝军"],
+  "智能医学工程": ["医工", "医学工程"]
+};
+
+/* 查询分词：整串 + 去标点空白后的 2-gram 滑窗（中文无空格分词的简易方案） */
+function kbTokens(q) {
+  var raw = (q || "").toLowerCase();
+  var t = raw.replace(/[?？!！,，.。、~～\s]/g, "");
+  var out = {};
+  if (t.length >= 2) out[t] = 1;
+  for (var i = 0; i + 2 <= t.length; i++) out[t.substr(i, 2)] = 1;
+  /* 同义词注入：等价词整词参与打分（title/tags 含等价词即命中） */
+  for (var k in KB_SYN) {
+    if (raw.indexOf(k) !== -1) {
+      KB_SYN[k].forEach(function (w) { out[w] = 1; });
+    }
+  }
+  return Object.keys(out);
+}
+/* 查询泛词：中文疑问/通用词，常以 2-gram 形式误撞条目标题里的同名词（如「关于证件的问题」含"问题"）。
+   命中这些词一律只计 1 分，使"仅靠泛词"无法越过阈值 3，而信息词照常加权。 */
+var KB_STOP = ["问题","什么","怎么","怎样","如何","多少","哪里","哪些","可以","这个","那个","是不","不是","有没","没有"];
+
+/* 打分：标题 3 / 标签 2 / 正文 1，按 token 累计（泛词降为 1） */
+function kbScore(it, tokens) {
+  var title = (it.title || "").toLowerCase();
+  var cat = (it.cat || "").toLowerCase();
+  var tags = (it.tags || []).join(" ").toLowerCase();
+  var body = (it.body || "").toLowerCase();
+  var score = 0;
+  tokens.forEach(function (tk) {
+    if (tk.length < 2) return;
+    if (KB_STOP.indexOf(tk) !== -1) {          /* 泛词：任一区域命中只 +1 */
+      if (title.indexOf(tk) !== -1 || tags.indexOf(tk) !== -1 || cat.indexOf(tk) !== -1 || body.indexOf(tk) !== -1) score += 1;
+      return;
+    }
+    if (title.indexOf(tk) !== -1) score += 3;
+    if (tags.indexOf(tk) !== -1) score += 2;
+    if (cat.indexOf(tk) !== -1) score += 2;
+    if (body.indexOf(tk) !== -1) score += 1;
+  });
+  return score;
+}
+/* 数字分身联动：命中知识库条目时以条目内容作答（阈值 3 分防误触） */
+function kbFind(q) {
+  var src = kbAll();
+  if (!src.length) return "";
+  var tokens = kbTokens(q);
+  var best = null, second = null, bestScore = 0, secondScore = 0, hits = 0;
+  src.forEach(function (it) {
+    var sc = kbScore(it, tokens);
+    if (sc >= 3) {
+      hits++;
+      if (sc > bestScore) { secondScore = bestScore; second = best; bestScore = sc; best = it; }
+      else if (sc > secondScore) { secondScore = sc; second = it; }
+    }
+  });
+  if (!best) return "";
+  if (best.kind === "boundary") return best.body || "";   /* 边界条目：直接念拒绝话术 */
+  var abs = function (x, n) { return (x.body || "").replace(/\s+/g, " ").slice(0, n); };
+  /* 多命中合并：第二篇得分不低于最高分的 60% 时，两篇拼接回答 */
+  if (second && secondScore >= bestScore * 0.6) {
+    return T("知识库里有两篇相关——「" + best.title + "」：" + abs(best, 55) + "……；「" + second.title + "」：" + abs(second, 40) + "……去「知识库」页能看全文",
+             "Two related entries: \u300C" + best.title + "\u300D " + abs(best, 55) + "\u2026 and \u300C" + second.title + "\u300D " + abs(second, 40) + "\u2026 See the Knowledge page");
+  }
+  var more = hits > 1 ? T("（另有 " + (hits - 1) + " 条相关）", " (+" + (hits - 1) + " more)") : "";
+  return T("知识库里有一篇「" + best.title + "」：" + abs(best, 60) + "……去「知识库」页能看全文",
+           "Found \u300C" + best.title + "\u300D in my knowledge base: " + abs(best, 60) + "\u2026 See the Knowledge page for the full text") + more;
+}
+function renderKb() {
+  var list = $("kbList"), cats = $("kbCats");
+  if (!list || !cats) return;
+  var all = kbAll().slice();
+  var asc = all.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  var noMap = {};
+  asc.forEach(function (it, i) { noMap[it.id] = "KB-" + ("00" + (i + 1)).slice(-3); });
+  var items = all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  /* 分类 chips（自动从条目收集，含计数） */
+  var catCount = {};
+  items.forEach(function (it) { var c = (it.cat || "").trim(); catCount[c] = (catCount[c] || 0) + 1; });
+  var html = '<button class="kb-cat' + (kbCat === "" ? " on" : "") + '" data-kbcat="">' + T("全部", "All") + " (" + items.length + ")</button>";
+  Object.keys(catCount).forEach(function (c) {
+    var label = c || T("未分类", "Uncategorized");
+    html += '<button class="kb-cat' + (kbCat === c ? " on" : "") + '" data-kbcat="' + esc(c) + '">' + esc(label) + " (" + catCount[c] + ")</button>";
+  });
+  cats.innerHTML = html;
+  /* 过滤：分类 + 搜索词（标题/分类/标签/正文） */
+  var q = ($("kbSearch") ? $("kbSearch").value : "").trim().toLowerCase();
+  var show = items.filter(function (it) {
+    if (kbCat !== "" && (it.cat || "").trim() !== kbCat) return false;
+    if (!q) return true;
+    var hay = ((it.title || "") + " " + (it.cat || "") + " " + (it.tags || []).join(" ") + " " + (it.body || "")).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var srcNote = __kbCloud === null ? '<p class="note" style="margin-top:10px;font-size:11.5px">' + T("离线模式：显示本机缓存的知识库（联网后自动同步云端）", "Offline: showing locally cached KB (syncs when online)") + "</p>" : "";
+  if (!items.length) {
+    list.innerHTML = srcNote + '<p class="note" style="margin-top:12px">' + T("知识库还是空的。管理员模式下可以添加第一条知识条目，数字分身也会同步学会。", "Knowledge base is empty. Add the first entry in admin mode - the avatar learns it too.") + "</p>";
+  } else if (!show.length) {
+    list.innerHTML = srcNote + '<p class="note" style="margin-top:12px">' + T("没有匹配的条目，换个关键词试试。", "No matching entries - try another keyword.") + "</p>";
+  } else {
+    list.innerHTML = srcNote + show.map(function (it) {
+      var abs = (it.body || "").replace(/\s+/g, " ");
+      var catLabel = (it.cat || "").trim() || T("未分类", "Uncategorized");
+      return '<div class="kb-item" data-kbid="' + it.id + '">' +
+        '<div class="kb-head"><span class="kb-no">' + (noMap[it.id] || "KB-?") + '</span>' +
+        '<span class="kb-name">' + esc(it.title) + '</span>' +
+        '<span class="kb-catbadge">' + esc(catLabel) + '</span>' +
+        '<span class="kb-meta">' + (it.tags || []).map(function (t) { return "#" + esc(t); }).join(" ") + (it.ts ? " · " + pvDate(it.ts) : "") + '</span></div>' +
+        '<div class="kb-abs">' + esc(abs.slice(0, 80)) + (abs.length > 80 ? "…" : "") + '</div>' +
+        '<div class="kb-body">' + esc(it.body || "") + '</div>' +
+        '</div>';
+    }).join("");
+  }
+  renderKbAdmin();
+}
+function renderKbAdmin() {
+  var box = $("kbAdminList");
+  if (!box) return;
+  if (!am) { box.innerHTML = ""; return; }
+  var items = kbAll().slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  if (!items.length) { box.innerHTML = '<p class="note" style="margin:10px 0 0">' + T("还没有条目。", "No entries yet.") + '</p>'; return; }
+  box.innerHTML = items.map(function (it) {
+    return '<div class="qa-row"><div class="qa-txt"><b>' + esc(it.title) + '</b>　<span style="color:var(--muted);font-size:12px">' + esc((it.cat || "").trim() || T("未分类", "Uncategorized")) + '</span><br>' +
+      esc((it.body || "").replace(/\s+/g, " ").slice(0, 60)) + '…</div>' +
+      '<button class="btn sm ghost" data-delkb="' + it.id + '" style="color:var(--danger);flex-shrink:0">' + T("删除", "Delete") + '</button></div>';
+  }).join("");
+}
+/* 事件：搜索 / 分类筛选 / 点击展开全文 */
+$("kbSearch").addEventListener("input", function () { renderKb(); });
+$("kbCats").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-kbcat]");
+  if (!b) return;
+  kbCat = b.getAttribute("data-kbcat");
+  renderKb();
+});
+$("kbList").addEventListener("click", function (e) {
+  var item = e.target.closest(".kb-item");
+  if (item) item.classList.toggle("open");
+});
+/* 管理：添加 / 删除（删除入回收站，可复原） */
+$("kbAdd").addEventListener("click", function () {
+  if (!am) { toast(T("请先进入管理模式", "Enter admin mode first")); return; }
+  var title = $("kbInTitle").value.trim(), body = $("kbInBody").value.trim();
+  if (!title || !body) { toast(T("标题和正文都要填写", "Title and body are required")); return; }
+  var tags = $("kbInTags").value.split(/[,,]/).map(function (t) { return t.trim(); }).filter(function (t) { return t; });
+  var kindSel = $("kbInKind");
+  var item = { title: title, cat: $("kbInCat").value.trim(), tags: tags, kind: kindSel ? kindSel.value : "note", body: body, ts: Date.now() };
+  function clearInputs() { $("kbInTitle").value = ""; $("kbInCat").value = ""; $("kbInTags").value = ""; $("kbInBody").value = ""; }
+  if (__kbCloud !== null && sbReady()) {
+    /* 云端为准：走 fb-admin kb_upsert（密码校验），成功后本地双写兜底 */
+    adminInvoke({ action: "kb_upsert", item: item }, function (d) {
+      var row = (d && d.row) || item;
+      __kbCloud.push(row);
+      store.kb.push(row);
+      saveStore(); renderKb(); clearInputs();
+      toast(T("已添加到云端知识库，全设备可见，数字分身同步学会", "Added to cloud KB - the avatar learns it everywhere"));
+    }, false, null, function () {
+      item.id = uid(); store.kb.push(item); saveStore(); renderKb(); clearInputs();
+      toast(T("云端写入失败，已存本机", "Cloud write failed - saved locally"));
+    });
+  } else {
+    item.id = uid(); store.kb.push(item); saveStore(); renderKb(); clearInputs();
+    toast(T("知识条目已添加（本机，联网后可上云）", "Entry added (local - syncs when online)"));
+  }
+});
+$("kbAdminList").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-delkb]");
+  if (!b || !am) return;
+  var id = b.getAttribute("data-delkb");
+  var it = null;
+  kbAll().forEach(function (x) { if (x.id === id) it = x; });
+  if (!it) return;
+  if (!confirm(T("确定删除这条知识条目？（可从回收站复原）", "Delete this entry? (Restorable from trash)"))) return;
+  trashPush("kb", it);
+  if (__kbCloud !== null && sbReady()) {
+    adminInvoke({ action: "kb_delete", id: id }, function () {
+      __kbCloud = __kbCloud.filter(function (x) { return x.id !== id; });
+      removeKbLocal(id); saveStore(); renderKb(); renderTrashPanel();
+      toast(T("已从云端删除，可在回收站复原", "Deleted from cloud - restorable from trash"));
+    }, false, null, function () {
+      toast(T("云端删除失败，请重试", "Cloud delete failed"));
+    });
+  } else {
+    removeKbLocal(id); saveStore(); renderKb(); renderTrashPanel();
+    toast(T("已删除（本机），可在回收站复原", "Deleted locally - restorable from trash"));
+  }
+});
+
 /* ---- 初始化 ---- */
 applySpecPhoto();
 applyMotto();
 renderQaChips();
 renderQaList();
+kbSeedV1();
+kbSeedV2();
+kbKindMigrate();
+kbCloudPull();
+renderKb();
+dvLlmUi();
 $("mtMain").value = (store.motto && store.motto.main) || "";
 $("mtSub").value = (store.motto && store.motto.sub) || "";
 
